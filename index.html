@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="start" id="start">
+      <div class="hearts" aria-hidden="true">💘 💓 💖 💞 💗</div>
+      <h1 class="title">Will you be my Valentine?</h1>
+      <p class="subtitle">Be honest 😌</p>
+
+      <div class="actions" id="actions">
+        <!-- YES on the LEFT, NO on the RIGHT (as requested) -->
+        <button class="btn yes" id="yesBtn">Yes</button>
+        <button class="btn no" id="noBtn">No</button>
+      </div>
+    </section>
+
+    <section class="final hidden" id="final">
+      <div class="bg" aria-hidden="true"></div>
+
+      <!-- collage around center text -->
+      <div class="collage" id="collage" aria-hidden="true">
+        <div class="cardMedia m1"><img src="media/img1.jpg" alt="photo"/></div>
+        <div class="cardMedia m2"><img src="media/img2.jpg" alt="photo"/></div>
+        <div class="cardMedia mv"><video src="media/clip.mp4" muted autoplay loop playsinline></video></div>
+        <div class="cardMedia m3"><img src="media/img3.jpg" alt="photo"/></div>
+        <div class="cardMedia m4"><img src="media/img4.jpg" alt="photo"/></div>
+        <div class="cardMedia m5"><img src="media/img5.jpg" alt="photo"/></div>
+        <div class="cardMedia m6"><img src="media/img6.jpg" alt="photo"/></div>
+      </div>
+
+      <div class="center">
+        <div class="big">💓</div>
+        <h2 class="message hiddenText" id="message">glad i found you 💓</h2>
+        <p class="hint">If audio doesn’t start, tap play.</p>
+        <button class="btn ghost" id="toggleAudioBtn">Play / Pause</button>
+      </div>
+
+      <div class="spotifyWrap">
+        <div class="spotifyLabel">scan this 💗</div>
+        <img class="spotify" src="media/spotify.jpg" alt="Spotify code"/>
+      </div>
+
+      <audio id="bgm" preload="auto" src="music.mp3"></audio>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

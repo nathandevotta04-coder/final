@@ -1,0 +1,243 @@
+:root{
+  --bg1:#0b0b12;
+  --bg2:#1a0f1f;
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.72);
+  --stroke: rgba(255,255,255,0.14);
+  --shadow: 0 18px 60px rgba(0,0,0,0.45);
+  --pink: rgba(255, 77, 148, 0.92);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 700px at 30% 15%, #2a1040 0%, transparent 60%),
+    radial-gradient(900px 600px at 80% 90%, #2d0d18 0%, transparent 55%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
+  overflow:hidden;
+}
+
+.stage{
+  height:100%;
+  display:grid;
+  place-items:center;
+  padding:16px;
+}
+
+/* START */
+.start{
+  width:min(560px, 100%);
+  background: rgba(255,255,255,0.06);
+  border:1px solid var(--stroke);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding:28px 22px 22px;
+  text-align:center;
+  backdrop-filter: blur(10px);
+}
+
+.hearts{
+  font-size:22px;
+  opacity:0.9;
+  animation: floaty 4.5s ease-in-out infinite;
+}
+@keyframes floaty{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+.title{
+  margin:14px 0 6px;
+  font-size: clamp(28px, 4.8vw, 42px);
+  letter-spacing: -0.02em;
+}
+.subtitle{ margin:0 0 18px; color: var(--muted); }
+
+.actions{
+  position:relative;
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  align-items:center;
+  min-height:68px;
+}
+
+.btn{
+  appearance:none;
+  border:1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.10);
+  color: var(--text);
+  padding:12px 20px;
+  border-radius: 999px;
+  font-size:16px;
+  cursor:pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  user-select:none;
+  white-space:nowrap;
+}
+.btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,0.14); }
+.btn:active{ transform: translateY(0px) scale(0.99); }
+
+.btn.yes{
+  background: rgba(255, 77, 148, 0.22);
+  border-color: rgba(255, 77, 148, 0.35);
+}
+.btn.yes:hover{ background: rgba(255, 77, 148, 0.28); }
+
+.btn.no{
+  position:relative; /* will be moved */
+}
+
+.btn.ghost{
+  background: rgba(255,255,255,0.06);
+}
+
+/* FINAL SCREEN */
+.final{
+  position:absolute;
+  inset:0;
+  overflow-y:auto;  /* FIX: can scroll on smaller screens */
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 14px 28px;
+}
+
+.bg{
+  position:fixed;
+  inset:-20%;
+  background:
+    radial-gradient(900px 520px at 30% 20%, rgba(255,77,148,0.22) 0%, transparent 60%),
+    radial-gradient(800px 520px at 70% 80%, rgba(126,87,255,0.18) 0%, transparent 55%),
+    linear-gradient(160deg, rgba(0,0,0,0.28), rgba(0,0,0,0.70));
+  animation: bgPulse 6s ease-in-out infinite;
+  z-index:0;
+}
+@keyframes bgPulse{
+  0%,100%{ transform: scale(1); opacity:0.95; }
+  50%{ transform: scale(1.02); opacity:1; }
+}
+
+.hidden{ display:none; }
+
+.center{
+  position:relative;
+  z-index:3;
+  width:min(420px, 92%);
+  margin: 10vh auto 18px;
+  text-align:center;
+  background: rgba(0,0,0,0.18);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+  padding: 18px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.big{
+  font-size:48px;
+  line-height:1;
+  margin-bottom:8px;
+  animation: beat 1.6s ease-in-out infinite;
+}
+@keyframes beat{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+.message{
+  margin:0 0 8px;
+  font-size: clamp(20px, 4.2vw, 30px);
+  opacity:0;
+  transform: translateY(8px);
+}
+
+.hint{
+  margin:0 0 14px;
+  color: var(--muted);
+  font-size:14px;
+}
+
+.hiddenText{ opacity:0; }
+.showText{ animation: msgFade 1.2s ease forwards; }
+@keyframes msgFade{
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* Collage layout: smaller, centered around the message */
+.collage{
+  position:relative;
+  z-index:2;
+  width:min(980px, 96vw);
+  height: min(520px, 70vh);
+  margin: 0 auto;
+}
+
+.cardMedia{
+  position:absolute;
+  width: clamp(110px, 18vw, 150px);
+  height: clamp(140px, 22vw, 190px);
+  border-radius: 16px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 22px 70px rgba(0,0,0,0.42);
+  opacity:0;
+  transform: translateY(10px) scale(0.98);
+}
+.cardMedia img, .cardMedia video{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+}
+.cardMedia video{ background:#000; }
+
+.cardMedia.show{
+  animation: mediaFade 1.35s ease forwards;
+}
+@keyframes mediaFade{
+  to{ opacity:0.95; transform: translateY(0) scale(1); }
+}
+
+/* Positions tuned for desktop */
+.m1{ left: 4%; top: 4%; transform: rotate(-6deg) translateY(10px) scale(0.98); }
+.m2{ right: 6%; top: 8%; transform: rotate(7deg) translateY(10px) scale(0.98); }
+.mv{ left: 40%; top: 2%; transform: rotate(1deg) translateY(10px) scale(0.98); width: clamp(140px, 22vw, 190px); height: clamp(120px, 20vw, 170px); }
+.m3{ left: 2%; bottom: 10%; transform: rotate(6deg) translateY(10px) scale(0.98); }
+.m4{ right: 2%; bottom: 12%; transform: rotate(-7deg) translateY(10px) scale(0.98); }
+.m5{ left: 18%; bottom: 2%; transform: rotate(-3deg) translateY(10px) scale(0.98); }
+.m6{ right: 18%; bottom: 1%; transform: rotate(4deg) translateY(10px) scale(0.98); }
+
+/* Mobile adjustments */
+@media (max-width: 520px){
+  .center{ margin: 7vh auto 14px; }
+  .collage{ height: min(520px, 62vh); }
+  .mv{ left: 34%; top: 8%; }
+  .m5{ left: 10%; bottom: 3%; }
+  .m6{ right: 10%; bottom: 3%; }
+}
+
+/* Spotify pinned visually at bottom, but still reachable with scroll */
+.spotifyWrap{
+  position:relative;
+  z-index:3;
+  width:min(420px, 92%);
+  margin: 8px auto 22px;
+  text-align:center;
+  background: rgba(0,0,0,0.14);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  padding: 12px 12px 14px;
+  backdrop-filter: blur(6px);
+}
+.spotifyLabel{
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.spotify{
+  width: min(260px, 78vw);
+  border-radius: 12px;
+  box-shadow: 0 18px 55px rgba(0,0,0,0.35);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
